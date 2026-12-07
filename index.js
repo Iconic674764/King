@@ -286,6 +286,24 @@ function hexColor(value) {
 function getTicket(channelId) {
   return db.tickets[channelId] || null;
 }
+// =====================================================
+// WALLET HELPER
+// =====================================================
+
+function getWallet(userId) {
+  db.wallets[userId] ??= {
+    stakeUsername: null,
+    usdt: null,
+    sol: null,
+    ltc: null
+  };
+
+  return db.wallets[userId];
+}
+
+function makeTicketId(guildId) {
+
+function makeTicketId(guildId) {
 function makeTicketId(guildId) {
 
   db.ticketCounters[guildId] ??= 0;
@@ -1059,6 +1077,30 @@ client.on(
       args
         .shift()
         ?.toLowerCase();
+    const command =
+  args
+    .shift()
+    ?.toLowerCase();
+
+// =================================================
+// WALLET LOOKUP
+// =================================================
+
+// YAHAN .wallet COMMAND KA CODE
+
+// =================================================
+// SET WALLET DETAILS (ADMIN)
+// =================================================
+
+// YAHAN .setaddys COMMAND KA CODE
+
+// =================================================
+// HELP
+// =================================================
+
+if (
+  command === 'thelp'
+) {
 
     // =================================================
     // HELP
@@ -1731,6 +1773,25 @@ client.on(
 
         const id =
           interaction.customId;
+        // PUBLIC WALLET FIELD VIEW
+if (id.startsWith('public_wallet_field:')) {
+  // Wallet detail privatel code
+}
+
+// ADMIN WALLET EDIT BUTTON
+if (id.startsWith('wallet_admin_edit:')) {
+  // Admin modal open code
+}
+
+// -----------------------------------------------
+// COPY VOUCH
+// -----------------------------------------------
+
+if (
+  id.startsWith(
+    'copy_vouch_'
+  )
+) {
 
         // -----------------------------------------------
         // COPY VOUCH
@@ -3314,6 +3375,46 @@ client.on(
       if (
         interaction.isModalSubmit()
       ) {
+        // ADMIN WALLET MODAL
+
+if (interaction.customId.startsWith('wallet_admin_modal:')) {
+
+  if (!isAdmin(interaction.member)) {
+    return interaction.reply({
+      content: '❌ Administrator permission required.',
+      ephemeral: true
+    });
+  }
+
+  const targetId = interaction.customId.split(':')[1];
+  const wallet = getWallet(targetId);
+
+  const stakeUsername = interaction.fields.getTextInputValue('wallet_stake').trim();
+  const usdt = interaction.fields.getTextInputValue('wallet_usdt').trim();
+  const sol = interaction.fields.getTextInputValue('wallet_sol').trim();
+  const ltc = interaction.fields.getTextInputValue('wallet_ltc').trim();
+
+  if (stakeUsername) wallet.stakeUsername = stakeUsername;
+  if (usdt) wallet.usdt = usdt;
+  if (sol) wallet.sol = sol;
+  if (ltc) wallet.ltc = ltc;
+
+  saveDB();
+
+  return interaction.reply({
+    content: `✅ Wallet details saved for <@${targetId}>. Blank fields were left unchanged.`,
+    ephemeral: true
+  });
+}
+
+// -----------------------------------------------
+// REMINDER MODAL
+// -----------------------------------------------
+
+if (
+  interaction.customId ===
+  'reminder_modal'
+) {
 
         // -----------------------------------------------
         // REMINDER MODAL
