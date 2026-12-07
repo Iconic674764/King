@@ -1079,15 +1079,15 @@ if (command === 'wallet') {
   const target = message.mentions.users.first() || message.author;
   const wallet = getWallet(target.id);
   const fields = [
-    [<:emoji_55:1579436103566622760>'stakeUsername', 'Stake username', 'Stake'],
-    [<:tether:1579435682781470740>'usdt', 'USDT Polygon address', 'USDT'],
-    [<:solona:1579435371975024640>'sol', 'Solana address', 'SOL'],
-    [<:litecoin:1579435557015003228>'ltc', 'Litecoin address', 'LTC']
+    ['stakeUsername', '<:emoji_55:1579436103566622760> Stake username', 'Stake'],
+    ['usdt', '<:tether:1579435682781470740> USDT Polygon address', 'USDT'],
+    ['sol', '<:solona:1579435371975024640> Solana address', 'SOL'],
+    ['ltc', '<:litecoin:1579435557015003228> Litecoin address', 'LTC']
   ];allowedMentions: { users: [target.id] }
 
   const embed = new EmbedBuilder()
     .setColor(0x8000FF)
-    .setTitle(<:user:1579436472715714693>`${target.username}'s Wallet Details`)
+    .setTitle(`<:user:1579436472715714693> ${target.username}'s Wallet Details`)
     .setDescription(`Wallet details for <@${target.id}>.\n\nUse the buttons below to privately view a saved wallet detail.`)
     .addFields(fields.map(([key, label]) => ({
       name: label,
