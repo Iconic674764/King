@@ -73,9 +73,14 @@ async function generateTicketAiReply(channelId, userMessage) {
     return 'AI is not configured: set GEMINI_API_KEY in Render Environment Variables.';
   }
 
-  const history = aiHistories.get(channelId) || [];
-  history.push({ role: 'user', text: userMessage });
-  const trimmed = history.slice(-MAX_AI_HISTORY);
+  const prevHistory = aiHistories.get(channelId) || [];
+  const nextContents = [
+    ...prevHistory.slice(-MAX_AI_HISTORY).map(m => ({
+      role: m.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: m.text }]
+    })),
+    { role: 'user', parts: [{ text: userMessage }] }
+  ];
 
   const knowledge = loadKnowledgeText();
   const systemInstruction =
@@ -83,38 +88,59 @@ async function generateTicketAiReply(channelId, userMessage) {
     'Only state links, rules, or event details that match the provided knowledge; if unsure, ask the user to wait for staff.\n' +
     (knowledge ? `Knowledge:\n${knowledge}` : '');
 
-  const contents = trimmed.map(m => ({
-    role: m.role === 'assistant' ? 'model' : 'user',
-    parts: [{ text: m.text }]
-  }));
-
+  const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash'];
   let replyText = '';
+  let lastError = '';
 
-  if (aiClient) {
-    const res = await aiClient.models.generateContent({
-      model: 'gemini-2.5-flash',
-      contents,
-      config: { systemInstruction }
-    });
-    replyText = res.text || 'Could not generate a response.';
-  } else {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: systemInstruction }] },
-        contents
-      })
-    });
-    const data = await res.json();
-    replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Could not generate a response.';
+  for (const model of modelsToTry) {
+    try {
+      if (aiClient) {
+        const res = await aiClient.models.generateContent({
+          model,
+          contents: nextContents,
+          config: { systemInstruction }
+        });
+        replyText = (res.text || '').trim();
+      } else {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: systemInstruction }] },
+            contents: nextContents
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || data?.error) {
+          lastError = `Gemini API error (${res.status}) [${model}]: ${data?.error?.message || JSON.stringify(data)}`;
+          console.error(lastError);
+          continue;
+        }
+        replyText = (data?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+      }
+
+      if (replyText) break;
+      lastError = `Empty model output [${model}]`;
+    } catch (err) {
+      lastError = `Request failed [${model}]: ${err?.message || err}`;
+      console.error(lastError);
+    }
   }
 
-  trimmed.push({ role: 'assistant', text: replyText });
-  aiHistories.set(channelId, trimmed.slice(-MAX_AI_HISTORY));
+  if (!replyText) {
+    return lastError || 'Could not generate a response.';
+  }
+
+  aiHistories.set(channelId, [
+    ...prevHistory,
+    { role: 'user', text: userMessage },
+    { role: 'assistant', text: replyText }
+  ].slice(-MAX_AI_HISTORY));
+
   return replyText;
 }
+
 
 let db = {
   guilds: {},
