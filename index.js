@@ -88,7 +88,7 @@ async function generateTicketAiReply(channelId, userMessage) {
     'Only state links, rules, or event details that match the provided knowledge; if unsure, ask the user to wait for staff.\n' +
     (knowledge ? `Knowledge:\n${knowledge}` : '');
 
-  const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+  const modelsToTry = ['gemini-3.8-flash', 'gemini-2.5-flash'];
   let replyText = '';
   let lastError = '';
 
