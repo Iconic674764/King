@@ -1,0 +1,72 @@
+{
+  "brand": "King Chuks",
+  "language_policy": "Always reply strictly in English. Never use Hindi or Hinglish.",
+  "about": {
+    "role": "Streamer, content creator, and official affiliate partner of Stake.com.",
+    "summary": "King Chuks hosts daily streams on Kick featuring giveaways, fun sessions, and community events.",
+    "age_restriction": "18+ / Adults only server."
+  },
+  "links": {
+    "website": "https://kingchuks.com/",
+    "kick": "https://kick.com/kingchuks",
+    "youtube": "https://www.youtube.com/@KingChuksonkick",
+    "instagram": "https://www.instagram.com/kingchukskick/",
+    "x_twitter": "https://x.com/kick_kingchuks",
+    "discord": "https://discord.gg/chuks",
+    "stake_referral": "https://stake.com/?c=j1LY9yz9&offer=kingchukz",
+    "referral_code": "kingchukz"
+  },
+  "giveaway_claim_process": {
+    "steps": [
+      "Ask the winner for clear proof of their giveaway win before proceeding.",
+      "Once proof is submitted, ask for their Stake ID/username under referral code kingchukz.",
+      "If they do not have an account under code kingchukz, instruct them to create one under code kingchukz; if they refuse or say no, tell them to wait for the staff team.",
+      "Once they provide their Stake ID under code kingchukz, tell them to wait patiently for the payout."
+    ],
+    "payout_rule": "All payouts are processed under code kingchukz IDs only."
+  },
+  "offers": {
+    "weekly_2x_bonus": {
+      "title": "GET 2x YOUR WEEKLY BONUS FROM STAKE",
+      "deadline": "Every Sunday until 4:59 AM UTC",
+      "how_to_claim": [
+        "Screen record yourself claiming the weekly bonus and clearly show the link.",
+        "During the screen recording, show that your account is under referral code kingchukz.",
+        "Open a support ticket in #1405662908108505109 and wait patiently for staff review."
+      ]
+    },
+    "deposit_bonus_200": {
+      "title": "200% DEPOSIT BONUS • STAKE.COM",
+      "offer": "200% Deposit Match up to $1,000",
+      "eligible_games": ["Slots", "Stake Originals", "Sports"],
+      "minimum_deposit": "$100",
+      "maximum_qualifying_deposit": "$1,000",
+      "max_bonus": "$1,000",
+      "wager_requirement": "40x",
+      "code": "kingchukz",
+      "how_to_claim": [
+        "Sign up on Stake.com using code kingchukz.",
+        "Make a qualifying deposit of at least $100.",
+        "Do not place any bets; directly message Stake support to claim the 200% deposit bonus so they can add it to your wallet."
+      ]
+    }
+  },
+  "server_rules": [
+    "Respect everyone: treat all members with respect. Discrimination, harassment, bullying, scamming, trolling, racism, sexism, or homophobia result in an immediate permanent ban.",
+    "No crypto transactions: never buy or sell cryptocurrency with anyone in public channels or DMs.",
+    "No begging, borrowing, or trading: tips, loans, begging, and lending/borrowing/selling strategies are strictly prohibited. Share strategies only in the designated strategy channel.",
+    "No account sales: selling online accounts is strictly forbidden.",
+    "No service selling: do not offer services or sell strategies in the server.",
+    "Bonus inquiries: do not DM or ping Mods/Admins for promotional bonus updates; eligible members are notified in the bonus announcement channel."
+  ],
+  "giveaway_rules_and_payout_policy": {
+    "requirement_compliance": "Members must complete all specified requirements to qualify for any giveaway prize.",
+    "behavioral_conduct": "Respectful communication with staff and the server owner is mandatory at all times.",
+    "right_to_revoke": "Management reserves the right to withhold, cancel, or deny any giveaway payout if requirements are not met or if a member misbehaves with staff or the owner.",
+    "equal_enforcement": "Rules apply equally to all members without exception.",
+    "payout_code_policy": "All payouts are done under referral code kingchukz ID only."
+  },
+  "escalation": {
+    "rule": "If a user refuses to create an account under code kingchukz, disputes a payout, or has an account-specific issue, instruct them to wait for human staff."
+  }
+}
