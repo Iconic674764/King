@@ -46,7 +46,7 @@ const aiClient = GEMINI_API_KEY && GoogleGenAI
   ? new GoogleGenAI({ apiKey: GEMINI_API_KEY })
   : null;
 
-const AI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+const AI_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite'];
 const aiEnabledTickets = new Set();
 const aiHistories = new Map();
 const aiBusyChannels = new Set();
