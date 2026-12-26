@@ -178,8 +178,26 @@ async function generateTicketAiReply(channelId, userMessage) {
 
 async function handleTicketAiMessage(message, content) {
   const channelId = message.channel.id;
+
+  const cleaned = String(content || '')
+    .toLowerCase()
+    .replace(/[^\w\s]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (cleaned === 'stop ai') {
+    aiEnabledTickets.delete(channelId);
+    aiBusyChannels.delete(channelId);
+    await message.reply({
+      content: '🛑 **AI Disabled** for this ticket. A member of staff will assist you shortly.',
+      allowedMentions: { repliedUser: false }
+    }).catch(() => {});
+    return;
+  }
+
   if (aiBusyChannels.has(channelId)) return;
   aiBusyChannels.add(channelId);
+  
 
   await message.channel.sendTyping().catch(() => {});
   const typingTimer = setInterval(() => {
